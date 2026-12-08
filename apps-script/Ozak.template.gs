@@ -3,9 +3,9 @@
 // This project must not replace or be added to the existing generic exam project.
 var OZAK_SPREADSHEET_ID = 'YOUR_PRIVATE_INSTRUCTOR_SPREADSHEET_ID';
 var OZAK_VERSION = 'ozak-ai-awareness-202612-v2';
-var BLANCHARD_VERSION = 'blanchard-ai-awareness-202612-v1';
-// Keep this order aligned with the approved 10-item Özak question bank.
-var BLANCHARD_ANSWER_KEY = [1, 3, 0, 2, 1, 0, 3, 2, 0, 1];
+var BLANCHARD_VERSION = 'blanchard-ai-awareness-202612-v2';
+// Keep this order aligned with the approved 10-item Blanchard v2 question bank.
+var BLANCHARD_ANSWER_KEY = [0, 3, 1, 0, 2, 0, 0, 2, 3, 3];
 var BLANCHARD_CLASS_LIMIT = 120;
 var BLANCHARD_ATTEMPTS_LIMIT = 10;
 var BLANCHARD_ACCESS_ERROR = 'Blanchard sınıf bağlantısı geçersiz veya süresi dolmuş.';
@@ -89,8 +89,15 @@ function blanchardHasAccess(data) {
       typeof data.code !== 'string' || !/^AI-[A-F0-9]{20}$/.test(data.code)) return false;
   var properties = PropertiesService.getScriptProperties().getProperties();
   var expected = properties.BLANCHARD_CLASS_SHA256;
+  var startsAt = properties.BLANCHARD_CLASS_STARTS_AT;
   var expiresAt = properties.BLANCHARD_CLASS_EXPIRES_AT;
   if (!secretFormat.test(expected || '') || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(expiresAt || '')) return false;
+  if (startsAt !== undefined && startsAt !== '') {
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(startsAt)) return false;
+    var start = Date.parse(startsAt);
+    var canonicalStart = startsAt.length === 20 ? startsAt.slice(0,-1)+'.000Z' : startsAt;
+    if (!isFinite(start) || new Date(start).toISOString() !== canonicalStart || Date.now() < start) return false;
+  }
   var expiry = Date.parse(expiresAt);
   var canonical = expiresAt.length === 20 ? expiresAt.slice(0,-1)+'.000Z' : expiresAt;
   if (!isFinite(expiry) || new Date(expiry).toISOString() !== canonical || expiry <= Date.now()) return false;

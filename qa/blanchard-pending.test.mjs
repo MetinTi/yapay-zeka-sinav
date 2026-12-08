@@ -15,7 +15,7 @@ const run = new vm.Script(`(async () => {
   ${appSource}
   return {finish(attempt) { state = attempt; complete(false); }, startAssessment};
 })()`);
-const prefix = 'blanchard:2026-12:1:blanchard-ai-awareness-202612-v1:';
+const prefix = 'blanchard:2026-12:1:blanchard-ai-awareness-202612-v2:';
 const otherKey = 'ozak:2026-12:1:ozak-ai-awareness-202612-v2:pending-result:other';
 const invite = 'a'.repeat(64);
 const deviceSecret = 'b'.repeat(64);
@@ -70,14 +70,14 @@ test('Blanchard preserves an unacknowledged attempt across reload and clears it 
   const pendingKey = prefix + 'pending-result:' + id;
   const { app, node } = await start(settings);
   app.finish({
-    id, version: 'blanchard-ai-awareness-202612-v1', code, name: 'Örnek Katılımcı',
-    phase: 'pre', answers: { 'web-009': 1 }, index: 0, started: Date.now() - 10_000, durationSeconds: 600,
+    id, version: 'blanchard-ai-awareness-202612-v2', code, name: 'Örnek Katılımcı',
+    phase: 'pre', answers: { 'web-006': 0 }, index: 0, started: Date.now() - 10_000, durationSeconds: 600,
   });
   await flush();
   const queued = read(sessionStorage, pendingKey);
   assert.deepEqual(sent, [queued]);
   assert.equal(queued.id, id);
-  assert.deepEqual(queued.answers, [1,...Array(9).fill(null)]);
+  assert.deepEqual(queued.answers, [0,...Array(9).fill(null)]);
   assert.deepEqual(Object.keys(queued).sort(), ['answers','code','completed','elapsed','id','name','phase','timedOut','version']);
   acknowledge({ saved: false });
   await flush();
@@ -110,7 +110,7 @@ test('Blanchard rejects expired or malformed snapshots and leaves foreign namesp
   for (const change of invalid) {
     const id = webcrypto.randomUUID();
     sessionStorage.setItem(prefix + 'pending-result:' + id, JSON.stringify({
-      id, version: 'blanchard-ai-awareness-202612-v1', name: 'Örnek Katılımcı', code, phase: 'pre',
+      id, version: 'blanchard-ai-awareness-202612-v2', name: 'Örnek Katılımcı', code, phase: 'pre',
       answers: Array(10).fill(null), elapsed: 100, timedOut: false, completed: validTime, ...change,
     }));
   }

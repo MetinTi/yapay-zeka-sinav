@@ -193,7 +193,7 @@ test('new question version isolates first scores while open legacy exams remain 
 });
 
 const blanchard = {
-  name:'Örnek Katılımcı', version:'blanchard-ai-awareness-202612-v1',
+  name:'Örnek Katılımcı', version:'blanchard-ai-awareness-202612-v2',
   context:{organization:'blanchard',training:'2026-12',group:'1'}, invite:fixtureInvite,
   ...blanchardDevice('34'.repeat(32))
 };
@@ -202,7 +202,7 @@ function blanchardDevice(deviceSecret) {
 }
 const blanchardAttempt = (overrides={}) => ({
   ...blanchard,id:'blanchard_attempt_01',phase:'pre',
-  answers:[1,3,0,2,2,1,0,3,1,null],elapsed:120,timedOut:false,clientCompletedAt:'2026-12-01T06:10:00.000Z',...overrides
+  answers:[0,3,1,0,1,1,1,1,1,null],elapsed:120,timedOut:false,clientCompletedAt:'2026-12-01T06:10:00.000Z',...overrides
 });
 const blanchardPeople = backend => backend.sheets['Blanchard katılımcılar'].rows;
 const blanchardAttempts = backend => backend.sheets['Blanchard sınav kayıtları'].rows;
@@ -227,7 +227,9 @@ test('missing, invalid, expired or mismatched Blanchard classroom and device cre
     {BLANCHARD_CLASS_SHA256:sha256('56'.repeat(32))}, {BLANCHARD_CLASS_EXPIRES_AT:undefined},
     {BLANCHARD_CLASS_EXPIRES_AT:'2026-02-31T06:10:00Z'},
     {BLANCHARD_CLASS_EXPIRES_AT:'2027-01-02T06:10:00+03:00'},
-    {BLANCHARD_CLASS_EXPIRES_AT:new Date(Date.now()-1000).toISOString()}
+    {BLANCHARD_CLASS_EXPIRES_AT:new Date(Date.now()-1000).toISOString()},
+    {BLANCHARD_CLASS_STARTS_AT:'2026-02-31T06:10:00Z'},
+    {BLANCHARD_CLASS_STARTS_AT:new Date(Date.now()+60000).toISOString()}
   ]) {
     const b=backend(propertyOverrides);
     assert.deepEqual(b.post('register-v2',blanchard),{status:'error',saved:false,message:accessError});
@@ -257,7 +259,7 @@ test('Blanchard and both Özak versions use independent keys and worksheet rows'
   ]);
   assert.equal(blanchardPeople(b).length,2);
   assert.equal(people(b).length,3);
-  assert.match(blanchardAttempts(b)[1][0],/^blanchard:2026-12:1:blanchard-ai-awareness-202612-v1:AI-[0-9A-F]{20}$/);
+  assert.match(blanchardAttempts(b)[1][0],/^blanchard:2026-12:1:blanchard-ai-awareness-202612-v2:AI-[0-9A-F]{20}$/);
   assert.match(attempts(b)[2][0],/^ozak:2026-12:1:ozak-ai-awareness-202612-v2:/);
   assert.equal(blanchardPeople(b)[1][1],'Blanchard Türkiye');
   assert.equal(blanchardPeople(b)[1][9],40);
@@ -266,7 +268,7 @@ test('Blanchard and both Özak versions use independent keys and worksheet rows'
 
 test('Blanchard scores canonical answers server-side and retries the registered result without sensitive Sheet fields', async () => {
   const b = backend();
-  const {questions}=await import('../v2/ozak/questions.mjs');
+  const {questions}=await import('../v2/blanchard/questions.mjs');
   const correct=questions.map(({correct})=>correct);
   const before=blanchardAttempt({score:100,correct:10,wrong:0,empty:0});
   assert.equal(b.post('result-v2',before).saved,false);
@@ -340,7 +342,7 @@ test('Blanchard caps secure enrollment and attempts while preserving existing ro
 test('Blanchard health discloses service and version only and opens no sheet', () => {
   const b = backend();
   assert.deepEqual(JSON.parse(b.rawRequest({action:'health',organization:'blanchard'}).text),{
-    status:'ok',service:'blanchard-exam',version:'blanchard-ai-awareness-202612-v1'
+    status:'ok',service:'blanchard-exam',version:'blanchard-ai-awareness-202612-v2'
   });
   assert.equal(b.opens(),0);
 });

@@ -1,4 +1,4 @@
-const inviteKey = 'blanchard:2026-12:1:blanchard-ai-awareness-202612-v1:classroom';
+const inviteKey = 'blanchard:2026-12:1:blanchard-ai-awareness-202612-v2:classroom';
 const deviceKey = 'blanchard:assessment-device:v1';
 const validSecret = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const hex = bytes => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
