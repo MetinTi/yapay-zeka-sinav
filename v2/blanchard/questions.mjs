@@ -97,17 +97,17 @@ export const questions = [
   {
     "id": "v2-prompt",
     "sourceId": "v2-prompt",
-    "topic": "İstem tasarımı",
-    "text": "Bir toplantı notundan iş takibi çıkarmak için hangi istem daha yararlıdır?",
+    "topic": "Few-shot istem tekniği",
+    "text": "İstem yazarken (prompt engineering) \"few-shot\" yaklaşımı neyi ifade eder?",
     "options": [
-      "Bu nottan kararları, sorumluları ve tarihleri tabloya çıkar; belirtilmeyen alanlara \"belirtilmedi\" yaz.",
-      "Bu metne bak.",
-      "Çok profesyonel, çok etkileyici ve çok iyi bir şey yap.",
-      "Toplantıda olmayan kararları da tamamla."
+      "Modele beklenen üslubu ve çıktı biçimini göstermek için istemin içine bir veya birkaç örnek girdi-çıktı eklemeyi",
+      "Aynı soruyu farklı yapay zeka modellerine aynı anda gönderip en kısa yanıtı seçmeyi",
+      "Modelin yanıt süresini kısaltmak için istemi yalnızca birkaç kelimeyle sınırlamayı",
+      "Modeli kurumun tüm geçmiş belgeleriyle sıfırdan yeniden eğitmeyi"
     ],
     "correct": 0,
-    "explanation": "İyi bir istem görevi, bağlamı, çıktı biçimini ve sınırları açıkça tarif eder. Eksik bilgiyi uydurtmaz.",
-    "outcome": "Görev, biçim ve eksik bilgi kısıtını içeren etkili istem yapısını ayırt eder."
+    "explanation": "Few-shot yaklaşımı, modele istenen formatı ve üslubu somut göstermek için istemin içine bir veya birkaç örnek eklemektir; bu sayede çıktı tutarlılığı belirgin biçimde artar.",
+    "outcome": "Few-shot istem tekniğini, modele örnek vererek çıktı biçimini yönlendirme yaklaşımı olarak tanır."
   },
   {
     "id": "v2-automation",

@@ -1,3 +1,12 @@
+<a id="blanchard-q7-pdf-2026-12-09"></a>
+
+## 2026-12-09 — Blanchard 7. soru (Few-shot), font dengesi ve tek sayfa PDF gelişim tablosu
+
+- **7. soru (`v2-prompt`) yenilemesi:** Yerel salt-okunur sınav provası sonrası fazla basit kalan toplantı notu sorusu kaldırılıp yerine TR ve EN olarak **Few-shot istem tekniği** sorusu eklendi (`v2/blanchard/questions.mjs`, `v2/blanchard/questions.en.mjs`). Doğru şık indeksi `0` (A) korunduğu için Apps Script `BLANCHARD_ANSWER_KEY` (`[0, 3, 1, 0, 2, 0, 0, 2, 3, 3]`) değişikliği gerekmedi.
+- **Soru font dengesi:** Yalnızca `v2/blanchard/index.html` içinde `.question-panel h1` (`clamp(20px, 2.1vw, 25px)`) ve `.option > span` (`15px`) oranları dengelendi; Özak sınavına dokunulmadı.
+- **Son test PDF'sine Soru Bazlı Gelişim Tablosu:** `v2/blanchard/app.mjs` ön test yanıtlarını yerel `baseline` kaydında saklayacak şekilde güncellendi; `v2/blanchard/result-pdf.mjs` son test PDF'sine 10 soruluk **İlk sınav / Son sınav (`D` / `Y` / `Boş`)** tablosu ekleyip tekrar denemesi notu dahil **`1 / 1` tek A4 sayfaya** (`rowH = 5.4`) sığdırdı.
+- **Doğrulama ve canlı yayın:** `node --check` + 10 soruluk TR/EN cevap anahtarı kontrolü geçti; `yapay-zeka-egitim-mt` (`firebase.v2.json`, 39 dosya) canlıya deploy edilip `https://sinav2.metintiryaki.com/blanchard/` üzerinde HTTP `200` ve içerik kontrolleriyle doğrulandı. Temiz yerel ön/son test + PDF provası kullanıcı tarafından onaylandı. Ek maliyet 0 USD.
+
 <a id="kurum-sinavlari-kapanis-2026-11-19"></a>
 
 ## 2026-11-19 — Özak ve Blanchard repo kapanışı
