@@ -12,7 +12,7 @@ export function resolveExamContext(pathname, search = '') {
     throw new Error('Değerlendirme aşaması geçersiz. Grubunun başlangıç veya bitiş bağlantısını aç.');
   }
   const language = params.getAll('lang').length === 1 && params.get('lang') === 'en' ? 'en' : 'tr';
-  const version = 'blanchard-ai-awareness-202612-v1';
+  const version = 'blanchard-ai-awareness-202612-v2';
   return {
     kind: 'blanchard', version, group, language,
     storagePrefix: `blanchard:2026-12:${group}:${version}:`,
@@ -25,7 +25,7 @@ export function resolveExamContext(pathname, search = '') {
 
 export async function loadExam(pathname, search = '') {
   const profile = resolveExamContext(pathname, search);
-  const content = await import(profile.language === 'en' ? '../ozak/questions.en.mjs' : '../ozak/questions.mjs');
-  if (content.EXAM_VERSION !== 'ozak-ai-awareness-202612-v2') throw new Error('Soru seti sürümü uyuşmuyor.');
+  const content = await import(profile.language === 'en' ? './questions.en.mjs' : './questions.mjs');
+  if (content.EXAM_VERSION !== profile.version) throw new Error('Soru seti sürümü uyuşmuyor.');
   return {...profile, questions: content.questions, scoreAnswers: content.scoreAnswers, durationSeconds: content.DURATION_SECONDS};
 }
