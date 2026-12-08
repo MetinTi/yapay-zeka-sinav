@@ -97,17 +97,17 @@ export const questions = [
   {
     "id": "v2-prompt",
     "sourceId": "v2-prompt",
-    "topic": "Prompt design",
-    "text": "Which prompt is most effective for extracting action items from meeting notes?",
+    "topic": "Few-shot prompting",
+    "text": "In prompt engineering, what does the \"few-shot\" approach mean?",
     "options": [
-      "Extract decisions, owners, and due dates into a table; write \"Not specified\" for any missing field.",
-      "Look at this text.",
-      "Make something very professional, impressive, and great.",
-      "Also fill in decisions that were not mentioned in the meeting."
+      "Including one or a few sample input-output examples inside the prompt to guide tone and format",
+      "Sending the same question to multiple AI models at once and picking the shortest reply",
+      "Limiting the prompt to only a few words so the model responds faster",
+      "Retraining the model from scratch on all historical company documents"
     ],
     "correct": 0,
-    "explanation": "An effective prompt clearly specifies the task, format, and guardrails against inventing missing details.",
-    "outcome": "Distinguishes structured prompts with explicit format and missing-data guardrails."
+    "explanation": "Few-shot prompting gives the model concrete examples inside the prompt so it follows the expected structure and style far more consistently.",
+    "outcome": "Recognizes few-shot prompting as guiding model output structure through concrete examples."
   },
   {
     "id": "v2-automation",

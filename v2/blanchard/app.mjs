@@ -220,8 +220,9 @@ function complete(timedOut) {
     result.firstScore=first?.score ?? result.score;
   }
   result.baseline=existing?.score ?? null;
+  result.baselineAnswers=existing?.answers ?? null;
   let stored=true;
-  if(state.phase==='pre' && !existing) stored=write(`baseline:${state.code}`,{score:result.score,completed:result.completed,id:result.id});
+  if(state.phase==='pre' && !existing) stored=write(`baseline:${state.code}`,{score:result.score,completed:result.completed,id:result.id,answers:result.answers});
   if(state.phase==='post' && (profile.kind!=='blanchard' || !firstFinal)) stored=write(`final:${state.code}`,{score:result.score,completed:result.completed,id:result.id});
   if (profile.remoteEnabled) rememberPending(result);
   result.stored=stored; clearDraft(); state=null; showResult(); syncResult(result);
@@ -319,7 +320,7 @@ async function recoverPending() {
     const scores = scoreAnswers(answers);
     const baseline = read(`baseline:${saved.code}`);
     const first = saved.phase === 'pre' ? baseline : read(`final:${saved.code}`);
-    result = {...saved, answers, ...scores, baseline:baseline?.score ?? null, stored:!!first,
+    result = {...saved, answers, ...scores, baseline:baseline?.score ?? null, baselineAnswers:baseline?.answers ?? null, stored:!!first,
       retake:!!first && first.id !== saved.id, firstScore:first?.score ?? scores.score};
     showResult();
   }
